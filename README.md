@@ -46,3 +46,10 @@ A second edge: `flush()` compares `end <= now`, where `end` is `(index + 1) * wi
 ## Errors
 
 The constructor throws `TypeError` for a non-positive or non-finite `windowSizeMs`, a non-function `reducer`, or a non-function `clock`. `add` and `windowIndex` throw `TypeError` for a non-finite timestamp. `flush` throws `TypeError` if the clock returns a non-finite number.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
